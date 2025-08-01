@@ -141,7 +141,7 @@ Options:
 
 ### Record Types
 
-Currently, pkdns only supports `A`, `AAAA`, `TXT`, `CNAME`, and `MX` records. For any other types, use bind9.
+Currently, pkdns only supports `A`, `AAAA`, `TXT`, `CNAME`, `MX`, and `PTR` records. For any other types, use bind9.
 
 
 ---
