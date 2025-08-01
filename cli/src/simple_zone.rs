@@ -156,6 +156,16 @@ $TTL 300
                             packet.answers.push(rr);
                             packet.build_bytes_vec_compressed()?
                         }
+                        domain::rdata::ZoneRecordData::Ptr(val) => {
+                            let value = val.to_string();
+                            let value = Name::try_from(value.as_str()).unwrap();
+                            let rdata: pkarr::dns::rdata::RData =
+                                pkarr::dns::rdata::RData::PTR(pkarr::dns::rdata::PTR(value));
+                            let rr = ResourceRecord::new(simple_name, pkarr::dns::CLASS::IN, ttl, rdata);
+                            let mut packet = pkarr::dns::Packet::new_reply(0);
+                            packet.answers.push(rr);
+                            packet.build_bytes_vec_compressed()?
+                        }
                         _ => return Err(anyhow!("Not support record type.")),
                     };
                     simple_data

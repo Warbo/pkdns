@@ -156,6 +156,10 @@ impl PkarrRecord {
                 let data = val.to_string();
                 ("NS", data)
             }
+            RData::PTR(val) => {
+                let data = val.to_string();
+                ("PTR", data)
+            }
             _ => ("Unknown", "Unknown".to_string()),
         };
         (record_type, data)
